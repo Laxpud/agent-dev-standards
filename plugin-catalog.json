@@ -40,6 +40,14 @@
         }
       ],
       "platforms": {
+        "dsh": {
+          "packageName": "@laxpud/agent-dev-standards",
+          "engine": ">=0.2.1-rc.2 <0.3.0",
+          "title": "Agent Dev Standards",
+          "description": "Comment review and Python project configuration skills with their original invocation policies.",
+          "titleZh": "代理开发规范",
+          "descriptionZh": "提供代码注释审查与 Python 项目配置技能，保留各技能原有的调用策略。"
+        },
         "codex": {
           "installation": "AVAILABLE",
           "authentication": "ON_INSTALL",

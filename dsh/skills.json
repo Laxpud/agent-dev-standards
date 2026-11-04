@@ -1,0 +1,22 @@
+[
+  {
+    "name": "code-comment-standard",
+    "description": "仅在用户显式调用时，审查、补全和改写代码注释、docstring 与接口说明，帮助读者理解处理流程、数据含义和调用契约。",
+    "invocation": {
+      "modelInvocable": false,
+      "userInvocable": true
+    },
+    "file": "skills/code-comment-standard/SKILL.md",
+    "frontmatter": "---\nname: code-comment-standard\ndescription: 仅在用户显式调用时，审查、补全和改写代码注释、docstring 与接口说明，帮助读者理解处理流程、数据含义和调用契约。\ndisable-model-invocation: true\n---\n"
+  },
+  {
+    "name": "pyproject-standard",
+    "description": "Standardize Python pyproject.toml configuration for uv and hatchling projects. Use when creating or editing pyproject.toml, checking project metadata, dynamic versioning, dependencies, license, classifiers, scripts, or uv index settings.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    },
+    "file": "skills/pyproject-standard/SKILL.md",
+    "frontmatter": "---\nname: \"pyproject-standard\"\ndescription: \"Standardize Python pyproject.toml configuration for uv and hatchling projects. Use when creating or editing pyproject.toml, checking project metadata, dynamic versioning, dependencies, license, classifiers, scripts, or uv index settings.\"\n---\n"
+  }
+]

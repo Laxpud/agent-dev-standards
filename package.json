@@ -1,0 +1,48 @@
+{
+  "name": "@laxpud/agent-dev-standards",
+  "version": "1.2.0",
+  "description": "Comment review and Python project configuration skills with their original invocation policies.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Laxpud",
+    "url": "https://github.com/Laxpud"
+  },
+  "homepage": "https://github.com/Laxpud/agent-dev-standards",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Laxpud/agent-dev-standards"
+  },
+  "keywords": [
+    "code-quality",
+    "comments",
+    "documentation",
+    "python",
+    "uv",
+    "hatchling",
+    "pyproject"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "exports": {
+    ".": "./dsh/index.js",
+    "./locale/*.json": "./dsh/locale/*.json",
+    "./icon": "./dsh/icon.svg"
+  },
+  "files": [
+    "dsh/",
+    "cordis.patch.yml",
+    "skills/",
+    "docs/",
+    "MIGRATION.md",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
