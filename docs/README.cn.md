@@ -8,10 +8,11 @@
 
 ## 技能
 
+- [agent-skill-standard](../skills/agent-skill-standard/SKILL.md)
 - [code-comment-standard](../skills/code-comment-standard/SKILL.md)
 - [pyproject-standard](../skills/pyproject-standard/SKILL.md)
 
-当前技能涵盖注释审查与 pyproject 配置，Python 技能的调用名为 agent-dev-standards:pyproject-standard。[注释原始案例](../sources/code-comment-examples/README.md)只供维护时参考。
+当前技能涵盖 Agent Skill 设计与审查、注释审查与 pyproject 配置，Python 技能的调用名为 agent-dev-standards:pyproject-standard。[注释原始案例](../sources/code-comment-examples/README.md)只供维护时参考。
 
 ## 安装
 

@@ -17,10 +17,12 @@
     {
       "id": "agent-dev-standards",
       "directory": ".",
-      "version": "1.2.0",
+      "version": "0.1.0",
       "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
       "category": "Productivity",
       "keywords": [
+        "agent-skills",
+        "skill-design",
         "code-quality",
         "comments",
         "documentation",
@@ -30,6 +32,10 @@
         "pyproject"
       ],
       "skills": [
+        {
+          "id": "agent-skill-standard",
+          "path": "skills/agent-skill-standard"
+        },
         {
           "id": "code-comment-standard",
           "path": "skills/code-comment-standard"
@@ -44,17 +50,18 @@
           "packageName": "@laxpud/agent-dev-standards",
           "engine": ">=0.2.1-rc.2 <0.3.0",
           "title": "Agent Dev Standards",
-          "description": "Comment review and Python project configuration skills with their original invocation policies.",
+          "description": "Agent Skill design, code comment review, and Python project configuration skills with their original invocation policies.",
           "titleZh": "代理开发规范",
-          "descriptionZh": "提供代码注释审查与 Python 项目配置技能，保留各技能原有的调用策略。"
+          "descriptionZh": "提供 Agent Skill 设计规范、代码注释审查与 Python 项目配置技能，保留各技能原有的调用策略。"
         },
         "codex": {
           "installation": "AVAILABLE",
           "authentication": "ON_INSTALL",
           "displayName": "Agent Dev Standards",
           "shortDescription": "Development standards and personal preferences",
-          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes code-comment review and uv/hatchling Python project configuration.",
+          "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design and review, code-comment review, and uv/hatchling Python project configuration.",
           "defaultPrompt": [
+            "Use $agent-dev-standards:agent-skill-standard to review or design the requested Agent Skill, focusing on trigger boundaries, layered structure, and prompt hygiene.",
             "Use $agent-dev-standards:code-comment-standard to review comments in the requested files. Explain specific reading gaps and show focused rewrites without editing files.",
             "Use $agent-dev-standards:pyproject-standard to review this Python project configuration."
           ]
@@ -62,6 +69,8 @@
         "claude": {
           "category": "workflow",
           "tags": [
+            "agent-skills",
+            "skill-design",
             "code-quality",
             "comments",
             "documentation",

@@ -10,3 +10,4 @@
 - [x] 已增加 DSH bundle、保留调用策略的按需技能 provider、中英文展示资源及自包含分发入口；安装入口见 [README](README.md)。
 - [x] 本轮通过元数据同步、原有安装文件检查、Markdown 链接、JavaScript 语法与模块导入、SVG XML、npm 打包清单和 diff 空白检查；这些检查不证明 DSH 实际挂载。
 - [ ] DSH 实际安装、挂载、显式／自动调用、卸载与图标渲染待授权验证；本轮仅修改仓库，不切换当前 profile。
+- [x] 已新增 `agent-skill-standard` 技能（允许自动触发）并将预发布版本号回退至 `0.1.0`，同步更新元数据与双语 README。

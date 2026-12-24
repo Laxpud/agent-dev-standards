@@ -1,7 +1,7 @@
 {
   "name": "agent-dev-standards",
   "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
-  "version": "1.2.0",
+  "version": "0.1.0",
   "author": {
     "name": "Laxpud"
   },
@@ -9,6 +9,8 @@
   "repository": "https://github.com/Laxpud/agent-dev-standards",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
+    "skill-design",
     "code-quality",
     "comments",
     "documentation",

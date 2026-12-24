@@ -1,5 +1,15 @@
 [
   {
+    "name": "agent-skill-standard",
+    "description": "设计、编写、审查或重构 Agent Skill（SKILL.md、references/、模板、脚本与触发边界）时使用（Use when designing, authoring, reviewing, or refactoring Agent Skills）。编辑普通项目文档（README/TODO/架构）、代码注释或项目配置时不使用（Do not use when editing ordinary project docs, code comments, or pyproject.toml）。",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    },
+    "file": "skills/agent-skill-standard/SKILL.md",
+    "frontmatter": "---\nname: agent-skill-standard\ndescription: \"设计、编写、审查或重构 Agent Skill（SKILL.md、references/、模板、脚本与触发边界）时使用（Use when designing, authoring, reviewing, or refactoring Agent Skills）。编辑普通项目文档（README/TODO/架构）、代码注释或项目配置时不使用（Do not use when editing ordinary project docs, code comments, or pyproject.toml）。\"\n---\n"
+  },
+  {
     "name": "code-comment-standard",
     "description": "仅在用户显式调用时，审查、补全和改写代码注释、docstring 与接口说明，帮助读者理解处理流程、数据含义和调用契约。",
     "invocation": {

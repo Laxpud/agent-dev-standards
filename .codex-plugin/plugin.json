@@ -1,6 +1,6 @@
 {
   "name": "agent-dev-standards",
-  "version": "1.2.0",
+  "version": "0.1.0",
   "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
   "author": {
     "name": "Laxpud",
@@ -10,6 +10,8 @@
   "repository": "https://github.com/Laxpud/agent-dev-standards",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
+    "skill-design",
     "code-quality",
     "comments",
     "documentation",
@@ -22,7 +24,7 @@
   "interface": {
     "displayName": "Agent Dev Standards",
     "shortDescription": "Development standards and personal preferences",
-    "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes code-comment review and uv/hatchling Python project configuration.",
+    "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design and review, code-comment review, and uv/hatchling Python project configuration.",
     "developerName": "Laxpud",
     "category": "Productivity",
     "capabilities": [
@@ -30,6 +32,7 @@
     ],
     "websiteURL": "https://github.com/Laxpud/agent-dev-standards",
     "defaultPrompt": [
+      "Use $agent-dev-standards:agent-skill-standard to review or design the requested Agent Skill, focusing on trigger boundaries, layered structure, and prompt hygiene.",
       "Use $agent-dev-standards:code-comment-standard to review comments in the requested files. Explain specific reading gaps and show focused rewrites without editing files.",
       "Use $agent-dev-standards:pyproject-standard to review this Python project configuration."
     ],

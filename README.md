@@ -8,10 +8,11 @@ This repository maintains the standalone plugin `agent-dev-standards` for Codex,
 
 ## Skills
 
+- [agent-skill-standard](skills/agent-skill-standard/SKILL.md)
 - [code-comment-standard](skills/code-comment-standard/SKILL.md)
 - [pyproject-standard](skills/pyproject-standard/SKILL.md)
 
-The current skills cover comment review and pyproject configuration. The Python skill is addressed as agent-dev-standards:pyproject-standard. Original comment examples remain [maintenance material](sources/code-comment-examples/README.md).
+The current skills cover Agent Skill design and review, comment review, and pyproject configuration. The Python skill is addressed as agent-dev-standards:pyproject-standard. Original comment examples remain [maintenance material](sources/code-comment-examples/README.md).
 
 ## Installation
 
