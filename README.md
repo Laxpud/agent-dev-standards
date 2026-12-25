@@ -1,18 +1,15 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Agent Dev Standards
 
-[简体中文](docs/README.cn.md)
+Development standards and review practices for AI coding agents, covering Agent Skill design and structured code comment audits.
 
-Development standards and practices for AI coding agents, tailored to personal preferences.
-
-This repository maintains the standalone plugin `agent-dev-standards` for Codex, Claude Code, and DSH.
+This repository maintains the standalone plugin `agent-dev-standards` for Codex, Claude Code, Antigravity, and DSH.
 
 ## Skills
 
-- [agent-skill-standard](skills/agent-skill-standard/SKILL.md)
-- [code-comment-standard](skills/code-comment-standard/SKILL.md)
-- [pyproject-standard](skills/pyproject-standard/SKILL.md)
-
-The current skills cover Agent Skill design and review, comment review, and pyproject configuration. The Python skill is addressed as agent-dev-standards:pyproject-standard. Original comment examples remain [maintenance material](sources/code-comment-examples/README.md).
+- [agent-skill-standard](skills/agent-skill-standard/SKILL.md): Lightweight skill (allows implicit invocation) for designing, authoring, reviewing, or refactoring Agent Skills, with a bundled zero-dependency `audit_skills.py` validator.
+- [code-comment-standard](skills/code-comment-standard/SKILL.md): Explicit-only skill for reviewing, completing, and rewriting code comments, docstrings, and interface contracts—especially suited to algorithmic, numerical, and multi-step pipeline code. Raw historical comment samples remain in [sources/code-comment-examples](sources/code-comment-examples/README.md) as maintainer reference material only.
 
 ## Installation
 
@@ -43,20 +40,37 @@ DSH, in a terminal; replace `<profile>` with your profile name:
 dsh plugin --profile <profile> add github:Laxpud/agent-dev-standards
 ~~~
 
-## Maintenance
-
-See the [documentation index](docs/index.md) for usage, design, and review material.
-
-plugin-catalog.json is the metadata source. Generated Codex/Claude manifests, local authoring marketplaces, and DSH manifest, patch, locales, and skill index point to this repository root. Run these commands from this directory; the link checker requires an initialized Git repository:
+Antigravity, in a terminal:
 
 ~~~bash
-python3 scripts/sync_plugin_metadata.py --write
-python3 scripts/sync_plugin_metadata.py
-python3 scripts/check_codex_install.py --all
-python3 scripts/check_markdown_links.py
-node --check dsh/index.js
-npm pack --dry-run --ignore-scripts
+agy plugin install https://github.com/Laxpud/agent-dev-standards
 ~~~
+
+Or install the standalone skills directly with `npx skills`:
+
+~~~bash
+npx skills add Laxpud/agent-dev-standards
+~~~
+
+## Next Steps
+
+After enabling the plugin, start a new session:
+
+- Ask the agent to design, review, or refactor an Agent Skill; `agent-skill-standard` can participate automatically or be invoked explicitly.
+- Invoke `code-comment-standard` explicitly when you want to audit, complete, or rewrite comments and docstrings on specific files or functions (for example, in Codex: `$agent-dev-standards:code-comment-standard`).
+
+For task-oriented prompts, invocation boundaries, and troubleshooting, see the [usage guide](docs/usage.md).
+
+## Documentation
+
+- [Usage guide](docs/usage.md)
+- [Documentation index](docs/index.md)
+- [Current work](TODO.md) · [Roadmap](docs/roadmap.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+Issues, real-world usage feedback, and pull requests are welcome. For repository architecture, metadata sync commands, and verification workflows, see [architecture & maintenance](docs/tech/architecture.md), [local development & isolated testing](docs/local-testing.md), and the [release workflow](docs/releasing.md).
 
 ## License
 

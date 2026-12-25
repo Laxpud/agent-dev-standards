@@ -1,6 +1,7 @@
 ---
 name: agent-skill-standard
 description: "设计、编写、审查或重构 Agent Skill（SKILL.md、references/、模板、脚本与触发边界）时使用（Use when designing, authoring, reviewing, or refactoring Agent Skills）。编辑普通项目文档（README/TODO/架构）、代码注释或项目配置时不使用（Do not use when editing ordinary project docs, code comments, or pyproject.toml）。"
+disable-model-invocation: false
 ---
 
 # Agent Skill 设计与审查规范
@@ -54,6 +55,7 @@ description: "设计、编写、审查或重构 Agent Skill（SKILL.md、referen
 
 ## 复核与交付
 
+- **自动审计**：环境有 Python 时，优先运行内置[技能审计脚本](scripts/audit_skills.py)（如 `python3 scripts/audit_skills.py <skills-dir-or-skill-dir> --strict`）核对 frontmatter、`agents/openai.yaml` 调用策略一致性、自包含相对链接与锚点以及零软链约束；无 Python 时人工按项核对。
 - **触发核对**：`description` 是否同时界定了适用与排除场景？调用策略是否与任务重量及平台配置一致？
 - **分层与依赖核对**：单次任务是否仅需读 1–2 个参考文件？长模板是否与日常规则分离？共享核心是否零外链到单技能文件？
 - **减法与自动化核对**：逐条做删除测试并清理模糊词；可由脚本确定的检查是否交给了脚本或现有工具？

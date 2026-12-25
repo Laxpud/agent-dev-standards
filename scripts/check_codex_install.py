@@ -24,7 +24,7 @@ from scripts.plugin_catalog import (
 )
 
 
-README_PATHS = (Path("README.md"), Path("docs/README.cn.md"))
+README_PATHS = (Path("README.md"), Path("README.zh-CN.md"))
 
 
 class SmokeTestError(RuntimeError):
@@ -172,6 +172,7 @@ def validate_repository(root: Path, plugin_ids: list[str] | None = None) -> list
 
     install_command = f"codex plugin marketplace add {slug}"
     selected_ids = {plugin.id for plugin in selected}
+    selected_skill_ids = {skill.id for plugin in selected for skill in plugin.skills}
     for readme_path in README_PATHS:
         try:
             content = (root / readme_path).read_text(encoding="utf-8")
@@ -188,7 +189,12 @@ def validate_repository(root: Path, plugin_ids: list[str] | None = None) -> list
                 raise SmokeTestError(
                     f"{readme_path}: must name selectable plugin `{plugin_id}`"
                 )
-    checks.append("English and Chinese README files document all selected plugins")
+        for skill_id in sorted(selected_skill_ids):
+            if not re.search(rf"(?<![A-Za-z0-9_-]){re.escape(skill_id)}(?![A-Za-z0-9_-])", content):
+                raise SmokeTestError(
+                    f"{readme_path}: must document skill {skill_id!r}"
+                )
+    checks.append("English and Chinese README files document all selected plugins and skills")
     return checks
 
 

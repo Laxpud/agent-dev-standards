@@ -1,0 +1,20 @@
+{
+  "name": "agent-dev-standards",
+  "displayName": "Agent Dev Standards",
+  "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Laxpud",
+    "url": "https://github.com/Laxpud"
+  },
+  "homepage": "https://github.com/Laxpud/agent-dev-standards",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Laxpud/agent-dev-standards"
+  },
+  "logo": "dsh/icon.svg",
+  "suggestedPrompts": [
+    "Use agent-skill-standard to design, review, or refactor an Agent Skill with clear trigger boundaries and layered structure.",
+    "Use code-comment-standard to review comments in the requested files and suggest focused rewrites without editing files."
+  ]
+}

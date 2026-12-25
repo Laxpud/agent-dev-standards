@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "代理开发规范",
-    "description": "提供 Agent Skill 设计规范、代码注释审查与 Python 项目配置技能，保留各技能原有的调用策略。"
+    "description": "提供 Agent Skill 设计规范与代码注释审查技能，保留各技能原有的调用策略。"
   }
 }

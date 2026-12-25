@@ -13,11 +13,7 @@
     "skill-design",
     "code-quality",
     "comments",
-    "documentation",
-    "python",
-    "uv",
-    "hatchling",
-    "pyproject"
+    "documentation"
   ],
   "skills": [
     "./skills/"

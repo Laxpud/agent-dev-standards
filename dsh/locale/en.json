@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Agent Dev Standards",
-    "description": "Agent Skill design, code comment review, and Python project configuration skills with their original invocation policies."
+    "description": "Agent Skill design and code comment review skills with their original invocation policies."
   }
 }

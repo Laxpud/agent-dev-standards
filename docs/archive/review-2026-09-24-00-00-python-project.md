@@ -1,6 +1,6 @@
 # python-project 技能审查记录
 
-> 本文从 Vibekits 迁入，保留迁移前设计或审查语境；当前维护状态见[迁移后待办](../../MIGRATION.md)。
+> 本文从 Vibekits 迁入，保留迁移前设计或审查语境；`pyproject-standard` 技能已退场，当前维护状态见[当前工作](../../TODO.md)。
 
 记录日期：2026-09-24
 
