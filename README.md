@@ -2,7 +2,7 @@
 
 # Agent Dev Standards
 
-Development standards and review practices for AI coding agents, covering Agent Skill design and structured code comment audits.
+Development standards and review practices for AI coding agents, covering Agent Skill design, structured code comment audits, and Git branch/SemVer release workflows.
 
 This repository maintains the standalone plugin `agent-dev-standards` for Codex, Claude Code, Antigravity, and DSH.
 
@@ -10,6 +10,7 @@ This repository maintains the standalone plugin `agent-dev-standards` for Codex,
 
 - [agent-skill-standard](skills/agent-skill-standard/SKILL.md): Lightweight skill (allows implicit invocation) for designing, authoring, reviewing, or refactoring Agent Skills, with a bundled zero-dependency `audit_skills.py` validator.
 - [code-comment-standard](skills/code-comment-standard/SKILL.md): Explicit-only skill for reviewing, completing, and rewriting code comments, docstrings, and interface contracts—especially suited to algorithmic, numerical, and multi-step pipeline code. Raw historical comment samples remain in [sources/code-comment-examples](sources/code-comment-examples/README.md) as maintainer reference material only.
+- [git-release-standard](skills/git-release-standard/SKILL.md): Explicit-only skill for setting up `main`/`dev` branch rules (with optional `pre-commit` guard hook and `AGENTS.md` release reminder), maintaining `CHANGELOG.md` (`Unreleased`), and running SemVer release readiness checks with a bundled zero-dependency `check_release_readiness.py` script.
 
 ## Installation
 
@@ -58,6 +59,7 @@ After enabling the plugin, start a new session:
 
 - Ask the agent to design, review, or refactor an Agent Skill; `agent-skill-standard` can participate automatically or be invoked explicitly.
 - Invoke `code-comment-standard` explicitly when you want to audit, complete, or rewrite comments and docstrings on specific files or functions (for example, in Codex: `$agent-dev-standards:code-comment-standard`).
+- Invoke `git-release-standard` explicitly when setting up branch/release conventions or preparing a SemVer release (for example, in Codex: `$agent-dev-standards:git-release-standard`).
 
 For task-oriented prompts, invocation boundaries, and troubleshooting, see the [usage guide](docs/usage.md).
 

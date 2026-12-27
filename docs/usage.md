@@ -1,6 +1,6 @@
 # 开发规范技能使用说明
 
-适用范围：`agent-dev-standards` `0.1.0` 的两项技能（`agent-skill-standard` 与 `code-comment-standard`），适用于 Codex、Claude Code、Antigravity 与 DSH。开始前请先完成[安装说明][install-zh]（英文见 [README][install-en]）。
+适用范围：`agent-dev-standards` 当前包含的三项技能（`agent-skill-standard`、`code-comment-standard` 与 `git-release-standard`），适用于 Codex、Claude Code、Antigravity 与 DSH。开始前请先完成[安装说明][install-zh]（英文见 [README][install-en]）。
 
 下文示例采用 Codex 的 `$agent-dev-standards:<skill>` 显式调用写法；在 Claude Code、Antigravity 或 DSH 中使用各自客户端对应的技能调用方式或直接点名技能名即可。
 
@@ -37,11 +37,27 @@ python3 skills/agent-skill-standard/scripts/audit_skills.py skills --strict
 - 仅修改授权范围内的注释与说明性 docstring，不改动可执行代码逻辑；保留工具解析的指令注释与运行时依赖的 docstring 契约。
 - 优先按读者需要交代对象、动作、结果与数据约定，不为每个符号机械套满模板字段，也不自动为普通业务文件批量加文件头。
 
+## 建立 Git 分支与发版规范 / 准备发版
+
+适用：`git-release-standard` 配置为仅显式调用（`disable-model-invocation: true`），采用“项目接入建规 + 每次发版预检准备”双模式。日常“改代码前不碰 `main`、实质改动随时记入 `## [Unreleased]`、准备发版时提醒调用 `git-release-standard`”由接入时写入目标仓库 `AGENTS.md` 的常驻红线（及可选 `pre-commit` 防护钩子）兜底。
+
+| 使用场景 | 可直接使用的提示词 |
+| --- | --- |
+| 为仓库建立分支与发版规范 | 使用 $agent-dev-standards:git-release-standard 为当前仓库建立 `main`/`dev` 分支纪律、`AGENTS.md` 发版提醒与 `CHANGELOG.md` 骨架，并检查是否适合启用主分支 `pre-commit` 防护钩子；先给草案，确认后再写入。 |
+| 发版前只读预检与 SemVer 评估 | 使用 $agent-dev-standards:git-release-standard 对当前仓库执行发版预检，结合上一 tag 至今的改动评估建议版本号；暂不修改文件。 |
+| 按仓库门禁准备正式发版清单 | 使用 $agent-dev-standards:git-release-standard 准备发布 `0.2.0`：同步唯一版本源、归档 `CHANGELOG.md`、运行仓库校验门禁，并列出待我确认的合并/打 tag/推送命令。 |
+
+确定性只读预检：环境可用 Python 时，可运行内置零依赖脚本 [`check_release_readiness.py`][check-release-script] 一次性核对分支状态、脏工作区、空白字符问题、最新 tag 与待发提交、版本清单、`CHANGELOG.md` 以及主分支防护钩子状态：
+
+```bash
+python3 skills/git-release-standard/scripts/check_release_readiness.py .
+```
+
 ## 技能未出现或行为不符
 
 - **找不到技能**：先确认对应客户端已安装并启用 `agent-dev-standards`，再新开会话。
 - **曾安装过历史 `1.2.0` 版本或找不到 `pyproject-standard`**：`0.1.0` 已退场 `pyproject-standard` 并重置预发布版本号；旧版客户端不会按 SemVer 自动覆盖降号，需先卸载旧版再重新安装 `0.1.0`。
-- **`code-comment-standard` 没有自动触发**：该技能刻意配置为仅显式调用，需在提示词中点名调用。
+- **`code-comment-standard` 或 `git-release-standard` 没有自动触发**：两项技能均刻意配置为仅显式调用，需在提示词中点名调用。
 - **审查顺手改了文件或改写偏离预期**：明确写清“只审查，不修改”或指定目标文件范围；若出现规则违背，保留提示词与输出片段以便后续迭代校准。
 
 ## 进一步阅读
@@ -53,5 +69,6 @@ python3 skills/agent-skill-standard/scripts/audit_skills.py skills --strict
 [readme-en]: ../README.md
 [readme-zh]: ../README.zh-CN.md
 [audit-script]: ../skills/agent-skill-standard/scripts/audit_skills.py
+[check-release-script]: ../skills/git-release-standard/scripts/check_release_readiness.py
 [arch]: tech/architecture.md
 [doc-index]: index.md

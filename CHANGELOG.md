@@ -4,9 +4,15 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### 新增
 
-- 新增 `git-release-standard` 技能（仅显式调用），规范 `main` / `dev` 分支纪律、`CHANGELOG.md` 的 `## [Unreleased]` 持续记录与 SemVer 发版流程，并内置零依赖只读预检脚本 `check_release_readiness.py`。
+- 新增 `git-release-standard` 技能（仅显式调用），规范 `main` / `dev` 分支纪律、`CHANGELOG.md` 的 `## [Unreleased]` 持续记录、`AGENTS.md` 发版提醒与 SemVer 发版流程，支持可选主分支 `pre-commit` 防护钩子，并内置零依赖只读预检脚本 `check_release_readiness.py`（含钩子状态观测）。
+
+### 修复
+
+- 修复 `scripts/sync_plugin_metadata.py --set-version` 在重写 `plugin-catalog.json` 后未刷新已选插件对象、导致部分平台 manifest 与 `package.json` 未同步升号的问题。
 
 ## [0.1.0] - 2026-12-25
 

@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 确定任务边界
 
-- **接入或规范化**：分析仓库现有分支、版本文件与文档，落地 `main` / `dev` 分支纪律、`CHANGELOG.md` 与发版说明，并整理写入 `AGENTS.md` 的最小分支红线；未获编辑授权时仅输出草案。
+- **接入或规范化**：分析仓库现有分支、版本文件、钩子体系与文档，写入或对齐 `AGENTS.md` 常驻红线（含准备发版时提醒显式调用 `git-release-standard`）、`CHANGELOG.md` 及可选的主分支 `pre-commit` 防护钩子；简单仓库直接把唯一版本源与检查命令写在 `AGENTS.md` 即可，仅当仓库存在复杂多步骤发布流程或需面向外部贡献者说明时，再新建或精简独立发版文档（只记录本仓特有命令与例外，不复读通用规范）；未获编辑授权时仅输出草案。
 - **准备或执行发版**：运行只读预检、结合实际 diff 判定 SemVer 级别、更新版本号与 `CHANGELOG.md`、执行仓库现有检查，并输出待确认的合并/打 tag/推送命令清单。
 - 若目标仓库已有发版/测试文档、发布配置或版本同步脚本，优先发现并遵循仓库既有流程与命令，不强行覆盖。
 
@@ -18,6 +18,7 @@ disable-model-invocation: true
 
 - **分支前移检查**：修改源码、文档或版本文件前先核对当前分支；若当前停留在 `main`/`master`，先提醒并切回 `dev` 或特性分支，未经明确授权不直接在主分支编辑。
 - **高风险 Git 动作硬停**：`git merge`、`git rebase`、`git tag`、`git push`、创建远端 Release 与删除分支，一律先列出完整命令与影响范围，获用户明确授权后再执行。
+- **钩子配置边界**：配置 `git config core.hooksPath` 或写入/修改 Git 钩子前，先检测仓库既有钩子体系（`core.hooksPath`、`.husky/`、`.pre-commit-config.yaml`、`.git/hooks/pre-commit`），绝不覆盖已有钩子，并获用户明确确认后再修改配置或文件。
 - **Tag 不可变**：已推送到远端的 `vX.Y.Z` tag 禁止删除重打或强推覆盖；修复已发布缺陷时改发下一个 Patch 版本。
 
 ## 分支开发纪律
@@ -28,7 +29,7 @@ disable-model-invocation: true
 - **`dev` 为日常开发分支**：日常迭代、文案打磨与持续验证在 `dev` 进行；大改动或并行实验按需从 `dev` 拉临时分支（`feat/*`、`fix/*`、`refactor/*`）或独立 `git worktree`，完成后合回 `dev`。
 - **发版后回同步 `dev`**：将 `dev` 合入 `main` 并打 tag 后，把 `main` 的发版提交同步回 `dev`（如 `git checkout dev && git merge --ff-only main` 或常规 merge），避免双分支长期分叉。
 
-日常“改代码前不碰 `main`、改动同步记入 `Unreleased`”属于常驻约束，应写入目标仓库 `AGENTS.md`（或配置 Git hook），不依赖本技能自动触发。
+日常“改代码前不碰 `main`、改动随时记入 `Unreleased`、准备发版时提醒调用 `git-release-standard`”属于常驻约束，应写入目标仓库 `AGENTS.md`，并可按需配合本地 `pre-commit` 钩子做硬拦截，不依赖本技能自动触发。
 
 ## 版本与 CHANGELOG 规则
 
@@ -50,10 +51,10 @@ disable-model-invocation: true
 
 ## 按需查阅参考
 
-- 为仓库新建或补齐 `AGENTS.md` 分支红线、发版说明与 `CHANGELOG.md` 骨架时，阅读 [接入模板与片段](references/setup-templates.md)。
+- 为仓库新建或补齐 `AGENTS.md` 分支红线、发版说明、`CHANGELOG.md` 骨架或主分支 `pre-commit` 防护钩子时，阅读 [接入模板与片段](references/setup-templates.md)。
 - 遇到 `0.x` 起号/重置、生产 `hotfix` 回合 `dev`、多版本文件联动或误发版补救时，阅读 [特殊发版场景处理](references/release-edge-cases.md)。
 
 ## 复核与交付
 
-- 接入交付说明新增或修改的文件路径、已发现的仓库既有发布工具，以及写入 `AGENTS.md` 的常驻红线摘要。
+- 接入交付说明新增或修改的文件路径、是否需要独立发版文档的判断、已发现的仓库既有发布工具与钩子状态，以及写入 `AGENTS.md` 的常驻红线摘要。
 - 发版交付说明上一版本 → 目标版本及 SemVer 依据、已更新的版本文件与 `CHANGELOG.md`、实际运行的检查命令与结果，以及待用户授权的合并/打 tag/推送命令清单。

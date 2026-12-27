@@ -1,6 +1,6 @@
 # 架构与维护说明
 
-核对基线：`v0.1.0`（已完成 Antigravity 适配、`pyproject-standard` 退场与四端工程校验对齐）。当前任务见 [TODO][todo]，文档总入口见[文档索引][doc-index]。
+核对基线：`v0.2.0`（已新增 `git-release-standard` 技能并完成三项技能四端工程校验对齐）。当前任务见 [TODO][todo]，文档总入口见[文档索引][doc-index]。
 
 ## 系统上下文与维护链路
 

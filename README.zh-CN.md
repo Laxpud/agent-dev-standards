@@ -2,7 +2,7 @@
 
 # Agent Dev Standards
 
-面向 AI 编程代理的开发规范与审查实践，涵盖 Agent Skill 设计审查与代码注释深度梳理。
+面向 AI 编程代理的开发规范与审查实践，涵盖 Agent Skill 设计审查、代码注释深度梳理与 Git 分支/发版规范。
 
 本仓库维护面向 Codex、Claude Code、Antigravity 和 DSH 的独立插件 `agent-dev-standards`。
 
@@ -10,6 +10,7 @@
 
 - [agent-skill-standard](skills/agent-skill-standard/SKILL.md)：允许隐式调用的轻量技能，用于设计、编写、审查或重构 Agent Skill，内置零依赖校验脚本 `audit_skills.py`。
 - [code-comment-standard](skills/code-comment-standard/SKILL.md)：仅显式调用的专项技能，用于审查、补全与改写代码注释、docstring 及接口契约说明，尤其擅长算法、数值计算与多步骤管线代码的流程注释梳理。[注释原始案例](sources/code-comment-examples/README.md)仅作维护参考，不作为技能运行依赖。
+- [git-release-standard](skills/git-release-standard/SKILL.md)：仅显式调用的专项技能，用于建立 `main`/`dev` 分支纪律（支持可选主分支 `pre-commit` 防护钩子与 `AGENTS.md` 发版提醒）、`CHANGELOG.md` 的 `Unreleased` 持续记录与 SemVer 发版流程，内置零依赖只读预检脚本 `check_release_readiness.py`。
 
 ## 安装
 
@@ -58,6 +59,7 @@ npx skills add Laxpud/agent-dev-standards
 
 - 直接要求设计、审查或重构某个 Agent Skill，`agent-skill-standard` 可自动参与或显式指定。
 - 需要对特定文件或函数审查、补全或改写注释与 docstring 时，显式调用 `code-comment-standard`（例如在 Codex 中使用 `$agent-dev-standards:code-comment-standard`）。
+- 需要为仓库建立分支与发版规范，或执行发版预检、版本号同步与 `CHANGELOG.md` 归档时，显式调用 `git-release-standard`（例如在 Codex 中使用 `$agent-dev-standards:git-release-standard`）。
 
 常用提示词、调用边界与排查见[使用说明](docs/usage.md)。
 

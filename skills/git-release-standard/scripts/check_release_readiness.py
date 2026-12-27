@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict, dataclass
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -40,8 +41,17 @@ WORKFLOW_NAME_KEYWORDS = (
 )
 ROOT_WORKFLOW_EXACT = {"AGENTS.md", "Makefile", "Justfile", "justfile"}
 ROOT_WORKFLOW_PREFIXES = ("RELEASING", "RELEASE", "CONTRIBUTING")
+HOOK_MANAGER_MARKERS = (
+    ".githooks",
+    ".husky",
+    ".pre-commit-config.yaml",
+    "lefthook.yml",
+    ".lefthook.yml",
+)
 MAX_COMMITS_LISTED = 30
-SKIP_SCAN_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
+SKIP_SCAN_DIRS = {
+    ".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "archive",
+}
 
 
 @dataclass(frozen=True)
@@ -253,6 +263,58 @@ def inspect_changelog(root: Path) -> dict[str, Any]:
         "hasUnreleased": has_unreleased,
         "unreleasedItemCount": unreleased_items,
         "versions": versions,
+    }
+
+
+def inspect_hooks(root: Path) -> dict[str, Any]:
+    """只读检测仓库钩子体系与主分支 pre-commit 防护状态（未安装不视为错误）。"""
+    hooks_cfg = run_git(root, "config", "--get", "core.hooksPath")
+    core_hooks_path = hooks_cfg.stdout.strip() if hooks_cfg.returncode == 0 and hooks_cfg.stdout.strip() else None
+
+    if core_hooks_path is not None:
+        cfg_path = Path(core_hooks_path)
+        hooks_dir = cfg_path if cfg_path.is_absolute() else (root / cfg_path)
+    else:
+        git_hooks_res = run_git(root, "rev-parse", "--git-path", "hooks")
+        if git_hooks_res.returncode == 0 and git_hooks_res.stdout.strip():
+            raw_hooks = Path(git_hooks_res.stdout.strip())
+            hooks_dir = raw_hooks if raw_hooks.is_absolute() else (root / raw_hooks)
+        else:
+            hooks_dir = root / ".git" / "hooks"
+
+    detected_managers = [
+        name for name in HOOK_MANAGER_MARKERS if (root / name).exists()
+    ]
+
+    pre_commit_path = hooks_dir / "pre-commit"
+    try:
+        rel_pre_commit = pre_commit_path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        rel_pre_commit = pre_commit_path.as_posix()
+
+    pre_commit_exists = pre_commit_path.is_file()
+    pre_commit_executable = pre_commit_exists and os.access(pre_commit_path, os.X_OK)
+
+    # 轻量启发式判断：同时出现主分支名与分支查询命令时认为存在 main 提交保护逻辑。
+    guard_detected = False
+    if pre_commit_exists:
+        try:
+            content = pre_commit_path.read_text(encoding="utf-8")
+            has_branch_target = bool(re.search(r"\b(?:main|master)\b", content))
+            has_branch_lookup = any(
+                token in content for token in ("symbolic-ref", "rev-parse", "git branch")
+            )
+            guard_detected = has_branch_target and has_branch_lookup
+        except (OSError, UnicodeDecodeError):
+            guard_detected = False
+
+    return {
+        "coreHooksPath": core_hooks_path,
+        "detectedManagers": detected_managers,
+        "activePreCommitPath": rel_pre_commit,
+        "activePreCommitExists": pre_commit_exists,
+        "activePreCommitExecutable": pre_commit_executable,
+        "mainCommitGuardDetected": guard_detected,
     }
 
 
@@ -483,8 +545,9 @@ def main() -> int:
                 )
             )
 
-    # 6. 泛化发现仓库既有发版/测试文档与脚本
+    # 6. 泛化发现仓库既有发版/测试文档、脚本与钩子防护状态（仅只读观测）
     workflow_files = discover_workflow_files(repo_root)
+    hooks_info = inspect_hooks(repo_root)
 
     errors = [item for item in findings if item.severity == "error"]
     warnings = [item for item in findings if item.severity == "warning"]
@@ -516,6 +579,7 @@ def main() -> int:
         },
         "versionFiles": [asdict(entry) for entry in version_entries],
         "changelog": changelog,
+        "hooks": hooks_info,
         "discoveredWorkflowFiles": workflow_files,
         "errorCount": len(errors),
         "warningCount": len(warnings),
@@ -568,6 +632,11 @@ def main() -> int:
             )
         else:
             print("CHANGELOG: missing")
+        managers_label = ",".join(hooks_info["detectedManagers"]) if hooks_info["detectedManagers"] else "none"
+        print(
+            f"Hooks: mainCommitGuard={hooks_info['mainCommitGuardDetected']} "
+            f"(coreHooksPath={hooks_info['coreHooksPath'] or 'default'}, managers={managers_label})"
+        )
         if workflow_files:
             print(f"Discovered workflow files ({len(workflow_files)}):")
             for wf in workflow_files:
