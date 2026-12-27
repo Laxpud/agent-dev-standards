@@ -50,8 +50,15 @@ agy plugin install https://github.com/Laxpud/agent-dev-standards
 Or install the standalone skills directly with `npx skills`:
 
 ~~~bash
+# Stable release (default main branch, or pin a release tag)
 npx skills add Laxpud/agent-dev-standards
+npx skills add Laxpud/agent-dev-standards#vX.Y.Z
+
+# Development version (dev branch; use #dev rather than @dev)
+npx skills add Laxpud/agent-dev-standards#dev
 ~~~
+
+Installing stable and `dev` in the same scope overwrites the same skill names; use separate scopes (for example `-g` vs. project-level) or `--rename` for a single skill if you need both.
 
 ## Next Steps
 
