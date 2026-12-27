@@ -1,7 +1,7 @@
 {
   "name": "@laxpud/agent-dev-standards",
   "version": "0.1.0",
-  "description": "Agent Skill design and code comment review skills with their original invocation policies.",
+  "description": "Agent Skill design, code comment review, and Git branch/SemVer release skills with their original invocation policies.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -18,7 +18,10 @@
     "skill-design",
     "code-quality",
     "comments",
-    "documentation"
+    "documentation",
+    "git",
+    "release",
+    "semver"
   ],
   "engines": {
     "node": ">=22",

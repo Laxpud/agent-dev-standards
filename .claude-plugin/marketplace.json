@@ -19,7 +19,10 @@
         "skill-design",
         "code-quality",
         "comments",
-        "documentation"
+        "documentation",
+        "git",
+        "release",
+        "semver"
       ]
     }
   ]

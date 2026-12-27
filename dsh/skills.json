@@ -18,5 +18,15 @@
     },
     "file": "skills/code-comment-standard/SKILL.md",
     "frontmatter": "---\nname: code-comment-standard\ndescription: 仅在用户显式调用时，审查、补全和改写代码注释、docstring 与接口说明，帮助读者理解处理流程、数据含义和调用契约。\ndisable-model-invocation: true\n---\n"
+  },
+  {
+    "name": "git-release-standard",
+    "description": "仅在用户显式调用时，为仓库建立 Git 分支与 SemVer 发版规范，或按标准流程执行发版预检、版本号同步、CHANGELOG 归档与发版准备（不用于日常功能开发、CI/CD 流水线搭建或特定平台的打包试装）。",
+    "invocation": {
+      "modelInvocable": false,
+      "userInvocable": true
+    },
+    "file": "skills/git-release-standard/SKILL.md",
+    "frontmatter": "---\nname: git-release-standard\ndescription: \"仅在用户显式调用时，为仓库建立 Git 分支与 SemVer 发版规范，或按标准流程执行发版预检、版本号同步、CHANGELOG 归档与发版准备（不用于日常功能开发、CI/CD 流水线搭建或特定平台的打包试装）。\"\ndisable-model-invocation: true\n---\n"
   }
 ]

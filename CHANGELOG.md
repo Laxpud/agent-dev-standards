@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- 新增 `git-release-standard` 技能（仅显式调用），规范 `main` / `dev` 分支纪律、`CHANGELOG.md` 的 `## [Unreleased]` 持续记录与 SemVer 发版流程，并内置零依赖只读预检脚本 `check_release_readiness.py`。
+
 ## [0.1.0] - 2026-12-25
 
 ### 新增

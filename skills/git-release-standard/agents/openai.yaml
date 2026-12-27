@@ -1,0 +1,6 @@
+interface:
+  display_name: "Git Release Standard"
+  short_description: "Set up Git branch/SemVer release rules and run release readiness workflows"
+  default_prompt: "Use $agent-dev-standards:git-release-standard to set up branch/release rules or prepare a SemVer release."
+policy:
+  allow_implicit_invocation: false

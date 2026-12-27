@@ -14,13 +14,16 @@
     "skill-design",
     "code-quality",
     "comments",
-    "documentation"
+    "documentation",
+    "git",
+    "release",
+    "semver"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Agent Dev Standards",
     "shortDescription": "Development standards and personal preferences",
-    "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design/review and code-comment review.",
+    "longDescription": "Development standards and practices for AI coding agents, tailored to personal preferences. Currently includes Agent Skill design/review, code-comment review, and Git branch/SemVer release workflows.",
     "developerName": "Laxpud",
     "category": "Productivity",
     "capabilities": [
@@ -29,7 +32,8 @@
     "websiteURL": "https://github.com/Laxpud/agent-dev-standards",
     "defaultPrompt": [
       "Use $agent-dev-standards:agent-skill-standard to review or design the requested Agent Skill, focusing on trigger boundaries, layered structure, and prompt hygiene.",
-      "Use $agent-dev-standards:code-comment-standard to review the requested code comments and suggest focused rewrites."
+      "Use $agent-dev-standards:code-comment-standard to review the requested code comments and suggest focused rewrites.",
+      "Use $agent-dev-standards:git-release-standard to set up branch/release rules or prepare a SemVer release."
     ],
     "brandColor": "#2563EB"
   }
