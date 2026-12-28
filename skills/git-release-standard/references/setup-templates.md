@@ -20,10 +20,38 @@
 
 ## CHANGELOG.md 最小骨架
 
-顶部始终保留 `## [Unreleased]` 供开发期随时记录；发版时将其中条目归档为 `## [X.Y.Z] - YYYY-MM-DD`，并在其上方保留空的 `## [Unreleased]`（空子标题无需保留）：
+顶部始终保留 `## [Unreleased]` 供开发期随时记录；发版时将其中条目归档为 `## [X.Y.Z] - YYYY-MM-DD`，并在其上方保留空的 `## [Unreleased]`（空子标题无需保留）。单语项目维护单份 `CHANGELOG.md`；已采用双语根 README 的公开项目可在根目录并列维护英文 `CHANGELOG.md` 与中文 `CHANGELOG.zh-CN.md`（顶部加语言切换行，分组按 `Breaking Changes / Added / Changed / Fixed / Removed` ↔ `破坏性变更 / 新增 / 调整 / 修复 / 移除` 对齐）：
 
 ```markdown
+**English** | [简体中文][zh]
+
 # Changelog
+
+Public user-facing release notes in reverse chronological order.
+
+## [Unreleased]
+
+### Added
+
+- (Append new capabilities or public entry points during development)
+
+### Changed
+
+- (Append behavior, documentation, or configuration changes)
+
+### Fixed
+
+- (Append bug fixes)
+
+[zh]: CHANGELOG.zh-CN.md
+```
+
+中文正式页（`CHANGELOG.zh-CN.md`，单语中文项目去掉顶部语言切换行与底部链接定义）：
+
+```markdown
+[English][en] | **简体中文**
+
+# 变更记录
 
 面向用户的公开变更记录，按版本倒序排列。
 
@@ -40,6 +68,8 @@
 ### 修复
 
 - （开发期随时在此追加缺陷修复）
+
+[en]: CHANGELOG.md
 ```
 
 ## 可选：主分支 pre-commit 防护钩子

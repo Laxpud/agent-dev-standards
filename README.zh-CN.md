@@ -75,7 +75,7 @@ npx skills add Laxpud/agent-dev-standards#dev
 - [使用说明](docs/usage.md)
 - [文档入口](docs/index.md)
 - [当前工作](TODO.md) · [路线图](docs/roadmap.md)
-- [变更记录](CHANGELOG.md)
+- [变更记录](CHANGELOG.zh-CN.md)
 
 ## 参与贡献
 

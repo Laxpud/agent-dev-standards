@@ -39,6 +39,7 @@ disable-model-invocation: true
   - **Minor（`x.Y.0`）**：向后兼容的新功能、新选项、新脚本或新平台适配。
   - **Major（`X.0.0`）**：破坏性变更（入口更名/移除、调用策略或数据契约变更）；`0.x` 阶段可在 Minor 承载破坏性调整，但须在 `CHANGELOG.md` 显式标出。
 - **随时记入 `Unreleased`**：开发期只要在 `dev`（或特性分支）产生公开或实质改动，就及时追加到 `CHANGELOG.md` 的 `## [Unreleased]` 下，不提前写死正式版本号与发布日期、不提前打 tag；发版时将 `## [Unreleased]` 归档为 `## [X.Y.Z] - YYYY-MM-DD`，并保留空的 `## [Unreleased]` 供下一轮开发记录。
+- **双语 CHANGELOG 同步**：若公开项目在根目录并列维护中英双语变更记录（`CHANGELOG.md` 与 `CHANGELOG.zh-CN.md`），开发期追加 `Unreleased` 与发版归档时同步更新两份文件并保持版本号、日期与公开事实一致（已有单语历史不擅自拆分）；发 GitHub Release 时可按偏好采用中英同页或英文正文加中文链接。
 
 ## 发版工作流
 

@@ -30,6 +30,7 @@ TAG_SEMVER_RE = re.compile(
     r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
 )
 CHANGELOG_HEADING_RE = re.compile(r"^##\s+\[([^\]]+)\](?:\s*-\s*(.+))?\s*$")
+CHANGELOG_TRANSLATION_RE = re.compile(r"^changelog\.[a-z]{2,3}(?:-[a-z0-9]{2,8})*\.md$", re.IGNORECASE)
 WORKFLOW_NAME_KEYWORDS = (
     "release",
     "releasing",
@@ -207,23 +208,8 @@ def scan_version_files(root: Path, findings: list[Finding]) -> list[VersionEntry
     return entries
 
 
-def inspect_changelog(root: Path) -> dict[str, Any]:
-    """检查根目录 CHANGELOG.md（大小写不敏感匹配）。"""
-    changelog_path: Path | None = None
-    for child in sorted(root.iterdir()):
-        if child.is_file() and child.name.lower() == "changelog.md":
-            changelog_path = child
-            break
-
-    if changelog_path is None:
-        return {
-            "exists": False,
-            "path": None,
-            "hasUnreleased": False,
-            "unreleasedItemCount": 0,
-            "versions": [],
-        }
-
+def _parse_changelog_file(changelog_path: Path) -> dict[str, Any]:
+    """解析单个变更记录文件中的 [Unreleased] 与版本节。"""
     text = changelog_path.read_text(encoding="utf-8")
     sections: list[tuple[str, str | None, list[str]]] = []
     current_label: str | None = None
@@ -264,6 +250,36 @@ def inspect_changelog(root: Path) -> dict[str, Any]:
         "unreleasedItemCount": unreleased_items,
         "versions": versions,
     }
+
+
+def inspect_changelog(root: Path) -> dict[str, Any]:
+    """检查根目录 CHANGELOG.md 及并列的译文变更记录（如 CHANGELOG.zh-CN.md）。"""
+    changelog_path: Path | None = None
+    translation_paths: list[Path] = []
+    for child in sorted(root.iterdir()):
+        if not child.is_file():
+            continue
+        lower_name = child.name.lower()
+        if lower_name == "changelog.md" and changelog_path is None:
+            changelog_path = child
+        elif CHANGELOG_TRANSLATION_RE.match(child.name):
+            translation_paths.append(child)
+
+    translations = [_parse_changelog_file(path) for path in translation_paths]
+
+    if changelog_path is None:
+        return {
+            "exists": False,
+            "path": None,
+            "hasUnreleased": False,
+            "unreleasedItemCount": 0,
+            "versions": [],
+            "translations": translations,
+        }
+
+    result = _parse_changelog_file(changelog_path)
+    result["translations"] = translations
+    return result
 
 
 def inspect_hooks(root: Path) -> dict[str, Any]:
@@ -527,12 +543,12 @@ def main() -> int:
                 )
             )
 
-    # 5. CHANGELOG 状态检查
+    # 5. CHANGELOG 状态检查（含双语/多语根目录译文）
     changelog = inspect_changelog(repo_root)
     if not changelog["exists"]:
         findings.append(Finding("warning", "changelog", "no root CHANGELOG.md found"))
     elif not changelog["hasUnreleased"]:
-        findings.append(Finding("warning", "changelog", "CHANGELOG.md is missing an [Unreleased] section"))
+        findings.append(Finding("warning", "changelog", f"{changelog['path']} is missing an [Unreleased] section"))
 
     if args.target_version is not None and changelog["exists"]:
         recorded_versions = {item["version"].lstrip("v") for item in changelog["versions"]}
@@ -541,9 +557,25 @@ def main() -> int:
                 Finding(
                     sync_severity,
                     "changelog",
-                    f"CHANGELOG.md does not yet contain section [{args.target_version}]",
+                    f"{changelog['path']} does not yet contain section [{args.target_version}]",
                 )
             )
+
+    for translated in changelog["translations"]:
+        if not translated["hasUnreleased"]:
+            findings.append(
+                Finding("warning", "changelog", f"{translated['path']} is missing an [Unreleased] section")
+            )
+        if args.target_version is not None:
+            recorded_versions = {item["version"].lstrip("v") for item in translated["versions"]}
+            if args.target_version not in recorded_versions:
+                findings.append(
+                    Finding(
+                        sync_severity,
+                        "changelog",
+                        f"{translated['path']} does not yet contain section [{args.target_version}]",
+                    )
+                )
 
     # 6. 泛化发现仓库既有发版/测试文档、脚本与钩子防护状态（仅只读观测）
     workflow_files = discover_workflow_files(repo_root)
@@ -632,6 +664,13 @@ def main() -> int:
             )
         else:
             print("CHANGELOG: missing")
+        for translated in changelog["translations"]:
+            print(
+                f"CHANGELOG (translation): {translated['path']} "
+                f"(hasUnreleased={translated['hasUnreleased']}, "
+                f"unreleasedItems={translated['unreleasedItemCount']}, "
+                f"recordedVersions={len(translated['versions'])})"
+            )
         managers_label = ",".join(hooks_info["detectedManagers"]) if hooks_info["detectedManagers"] else "none"
         print(
             f"Hooks: mainCommitGuard={hooks_info['mainCommitGuardDetected']} "
