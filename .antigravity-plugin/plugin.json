@@ -2,7 +2,7 @@
   "name": "agent-dev-standards",
   "displayName": "Agent Dev Standards",
   "description": "Development standards and practices for AI coding agents, tailored to personal preferences.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Laxpud",
     "url": "https://github.com/Laxpud"

@@ -1,33 +1,41 @@
+**English** | [简体中文](CHANGELOG.zh-CN.md)
+
 # Changelog
 
-面向用户的公开变更记录，按版本倒序排列。
+Public user-facing release notes in reverse chronological order.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-28
+
+### Added
+
+- Support bilingual changelogs (`CHANGELOG.md` + `CHANGELOG.zh-CN.md`) in `git-release-standard`, including sync rules, template snippets, and automatic sync checks for translated root changelogs in `check_release_readiness.py`.
+
 ## [0.2.0] - 2026-12-27
 
-### 新增
+### Added
 
-- 新增 `git-release-standard` 技能（仅显式调用），规范 `main` / `dev` 分支纪律、`CHANGELOG.md` 的 `## [Unreleased]` 持续记录、`AGENTS.md` 发版提醒与 SemVer 发版流程，支持可选主分支 `pre-commit` 防护钩子，并内置零依赖只读预检脚本 `check_release_readiness.py`（含钩子状态观测）。
+- Add the `git-release-standard` skill (explicit-only) covering `main` / `dev` branch discipline, continuous `## [Unreleased]` tracking in `CHANGELOG.md`, `AGENTS.md` release reminders, and SemVer release workflows, with an optional main-branch `pre-commit` guard hook and a bundled zero-dependency read-only preflight script `check_release_readiness.py` (including hook status inspection).
 
-### 修复
+### Fixed
 
-- 修复 `scripts/sync_plugin_metadata.py --set-version` 在重写 `plugin-catalog.json` 后未刷新已选插件对象、导致部分平台 manifest 与 `package.json` 未同步升号的问题。
+- Fix `scripts/sync_plugin_metadata.py --set-version` not refreshing the selected plugin object after rewriting `plugin-catalog.json`, which left some platform manifests and `package.json` on the previous version.
 
 ## [0.1.0] - 2026-12-25
 
-### 新增
+### Added
 
-- 新增 `agent-skill-standard` 技能（允许自动触发），用于设计、编写、审查与重构 Agent Skill，并内置零依赖校验脚本 `audit_skills.py`（检查 frontmatter、显式／隐式调用策略与 `agents/openai.yaml` 一致性、技能内相对链接与标题锚点及目录边界）。
-- 支持 Antigravity 原生插件安装（由 `plugin-catalog.json` 生成 `.antigravity-plugin/plugin.json`）与 DSH 插件安装（按需技能 provider 与中英文展示资源）。
-- 引入 `scripts/local_test.py` 一键本地开发与四端隔离测试助手（支持 `doctor`、`l1`、`l2`、`dev-install`、`dev-remove`），并补齐仓库工程文档体系（使用说明、架构与维护说明、本地开发与测试规则、更新与发版流程、路线图与 `TODO.md`）。
+- Add the `agent-skill-standard` skill (allows implicit invocation) for designing, authoring, reviewing, and refactoring Agent Skills, bundled with the zero-dependency audit script `audit_skills.py` (checking frontmatter, explicit/implicit invocation parity with `agents/openai.yaml`, relative links, heading anchors, and directory boundaries).
+- Add native Antigravity plugin support (`.antigravity-plugin/plugin.json` generated from `plugin-catalog.json`) and DSH plugin installation (on-demand skill provider with English and Chinese display metadata).
+- Introduce `scripts/local_test.py` as a one-command local development and four-platform isolated testing helper (`doctor`, `l1`, `l2`, `dev-install`, `dev-remove`), along with repository engineering documentation (usage guide, architecture & maintenance, local testing rules, release workflow, roadmap, and `TODO.md`).
 
-### 调整
+### Changed
 
-- 面向独立插件首个基线版本，将预发布版本号由历史过渡号 `1.2.0` 重置为 `0.1.0`。
-- 调整 `platforms.dsh.engine` 兼容声明为 `*`，并精修 `code-comment-standard` 入口表述及清理 `sources/code-comment-examples/README.md` 中的本机绝对路径。
-- 统一仓库文档与治理约定：根目录新增 `README.zh-CN.md`（取代 `docs/README.cn.md`），`CLAUDE.md` 改为单行 `@AGENTS.md` 引入，原 `MIGRATION.md` 与 `docs/reviews/` 归档至 `docs/archive/`。
+- Reset the pre-release version from transitional `1.2.0` to `0.1.0` for the first baseline release of the standalone plugin.
+- Set `platforms.dsh.engine` compatibility to `*`, refine `code-comment-standard` entry wording, and remove local absolute paths from `sources/code-comment-examples/README.md`.
+- Align repository documentation and governance conventions: add root `README.zh-CN.md` (replacing `docs/README.cn.md`), switch `CLAUDE.md` to a single-line `@AGENTS.md` import, and archive the former `MIGRATION.md` and `docs/reviews/` under `docs/archive/`.
 
-### 移除
+### Removed
 
-- 退场 `pyproject-standard` 技能，聚焦高复用、通用性更强的 Agent Skill 规范与代码注释规范。
+- Retire the `pyproject-standard` skill to focus on high-reuse, general-purpose Agent Skill and code comment standards.
